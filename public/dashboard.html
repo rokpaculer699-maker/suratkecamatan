@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard kecamatan tanah abang</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body class="dashboard-page">
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-badge">Tanah  abang</div>
+        <h2>Kecamatan</h2>
+        <p class="sidebar-text">Sistem surat masuk dan keluar</p>
+      </div>
+
+      <nav class="side-nav">
+        <a class="active" href="#">Dashboard</a>
+        <a href="#" id="navMasuk">Surat Masuk</a>
+        <a href="#" id="navKeluar">Surat Keluar</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <small>Web sederhana projek chelvin sefviola</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Dashboard</h1>
+          <p id="welcomeText">Selamat datang</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="refreshBtn">Refresh</button>
+          <button class="btn btn-danger" id="logoutBtn">Logout</button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span>Total Surat</span>
+          <strong id="statTotal">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Surat Masuk</span>
+          <strong id="statMasuk">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Surat Keluar</span>
+          <strong id="statKeluar">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Input Hari Ini</span>
+          <strong id="statHariIni">0</strong>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Data Surat</h2>
+            <p>Kelola surat masuk dan keluar secara teratur.</p>
+          </div>
+          <button class="btn btn-primary" id="addBtn">+ Tambah Surat</button>
+        </div>
+
+        <div class="filters">
+          <input type="text" id="searchInput" class="input" placeholder="Cari nomor surat, perihal, atau status..." />
+          <select id="filterJenis" class="input">
+            <option value="">Semua Jenis</option>
+            <option value="MASUK">Surat Masuk</option>
+            <option value="KELUAR">Surat Keluar</option>
+          </select>
+          <button class="btn btn-secondary" id="searchBtn">Cari</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Jenis</th>
+                <th>Nomor Surat</th>
+                <th>Tanggal</th>
+                <th>Perihal</th>
+                <th>Asal / Tujuan</th>
+                <th>Status</th>
+                <th>File</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="suratTable"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <button class="btn btn-secondary" id="prevPage">Sebelumnya</button>
+          <span id="pageInfo">Halaman 1</span>
+          <button class="btn btn-secondary" id="nextPage">Berikutnya</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="suratModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Tambah Surat</h3>
+        <button class="icon-btn" id="closeModal">✕</button>
+      </div>
+
+      <form id="suratForm" class="form-grid" enctype="multipart/form-data">
+        <input type="hidden" name="id" id="suratId" />
+
+        <label>
+          Jenis Surat
+          <select name="jenis" id="jenis" required>
+            <option value="MASUK">Surat Masuk</option>
+            <option value="KELUAR">Surat Keluar</option>
+          </select>
+        </label>
+
+        <label>
+          Nomor Surat
+          <input type="text" name="nomor_surat" id="nomor_surat" required />
+        </label>
+
+        <label>
+          Tanggal Surat
+          <input type="date" name="tanggal_surat" id="tanggal_surat" required />
+        </label>
+
+        <label>
+          Tanggal Terima / Kirim
+          <input type="date" name="tanggal_terima" id="tanggal_terima" required />
+        </label>
+
+        <label class="full">
+          Perihal
+          <input type="text" name="perihal" id="perihal" required />
+        </label>
+
+        <label class="full">
+          Asal / Tujuan
+          <input type="text" name="asal_tujuan" id="asal_tujuan" required />
+        </label>
+
+        <label>
+          Status
+          <select name="status" id="status">
+            <option value="Baru">Baru</option>
+            <option value="Diproses">Diproses</option>
+            <option value="Selesai">Selesai</option>
+          </select>
+        </label>
+
+        <label class="full">
+          Disposisi
+          <input type="text" name="disposisi" id="disposisi" />
+        </label>
+
+        <label class="full">
+          Keterangan
+          <textarea name="keterangan" id="keterangan" rows="3"></textarea>
+        </label>
+
+        <label class="full">
+          Upload File (PDF / JPG / PNG / WEBP)
+          <input type="file" name="file" id="file" accept=".pdf,.jpg,.jpeg,.png,.webp" />
+        </label>
+
+        <div class="full current-file" id="currentFileBox" style="display:none;"></div>
+
+        <div class="form-actions full">
+          <button type="button" class="btn btn-secondary" id="cancelBtn">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+
+        <div id="formMessage" class="message full"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/encrypt.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

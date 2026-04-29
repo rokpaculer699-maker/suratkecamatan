@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login E-Office Kecamatan</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body class="auth-page">
+  <div class="auth-shell">
+    <div class="auth-hero">
+      <div class="brand-badge">Kecamatan tanah abang</div>
+      <h1>Aplikasi Surat Masuk & Keluar</h1>
+      <p>
+      </p>
+      <div class="auth-info">
+        <div class="info-item">
+          <span>Login Default</span>
+          <strong>admin / admin123</strong>
+        </div>
+        <div class="info-item">
+          <span>Fitur</span>
+          <strong>CRUD, Upload PDF, Search</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-card">
+      <h2>Masuk ke Sistem</h2>
+      <p>Silakan login untuk membuka dashboard.</p>
+
+      <form id="loginForm" class="form">
+        <label>
+          Username
+          <input type="text" id="username" name="username" placeholder="Masukkan username" value="admin" required />
+        </label>
+
+        <label>
+          Password
+          <input type="password" id="password" name="password" placeholder="Masukkan password" value="admin123" required />
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+        <div id="loginMessage" class="message"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("loginMessage");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      message.textContent = "Memproses login...";
+
+      const formData = new FormData(form);
+      const body = new URLSearchParams();
+      body.append("username", formData.get("username"));
+      body.append("password", formData.get("password"));
+
+      try {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          message.textContent = data.message || "Login gagal";
+          message.className = "message error";
+          return;
+        }
+
+        message.textContent = "Login berhasil...";
+        message.className = "message success";
+        window.location.href = "/dashboard.html";
+      } catch (error) {
+        message.textContent = "Gagal terhubung ke server";
+        message.className = "message error";
+      }
+    });
+  </script>
+</body>
+</html>

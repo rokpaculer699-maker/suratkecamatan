@@ -1,0 +1,9 @@
+{
+  "name": "E-Office Kecamatan",
+  "short_name": "E-Office",
+  "start_url": "/login.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "description": "Aplikasi surat masuk dan keluar untuk kecamatan"
+}
